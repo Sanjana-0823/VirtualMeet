@@ -1,0 +1,101 @@
+<div class="login-container">
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <div class="logo-icon">
+          <div class="hologram"></div>
+        </div>
+        <h2>VirtualMeet</h2>
+      </div>
+      <div class="nav-menu">
+        <a href="#home" class="nav-link" (click)="navigateToHome()">Home</a>
+        <a class="nav-link" (click)="navigateToSignup('user')">Signup</a>
+        <a class="nav-link active">Login</a>
+        <a class="nav-link" (click)="navigateToContact()">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Background Elements -->
+  <div class="login-background">
+    <div class="cyber-grid"></div>
+    <div class="neon-particles"></div>
+    <div class="holographic-elements">
+      <div class="hologram-ring ring-1"></div>
+      <div class="hologram-ring ring-2"></div>
+    </div>
+  </div>
+
+  <!-- Login Form -->
+  <div class="login-content">
+    <div class="login-card">
+      <div class="card-glow"></div>
+      
+      <!-- Header -->
+      <div class="login-header">
+        <div class="logo-section">
+        </div>
+        <h2>Welcome Back</h2>
+        <p>Sign in to your account</p>
+      </div>
+
+      <!-- Form -->
+      <form class="login-form" (ngSubmit)="onLogin()" #loginForm="ngForm">
+        <div class="form-group">
+          <div class="input-container">
+            <i class="fas fa-user input-icon"></i>
+            <input 
+              type="text" 
+              id="username" 
+              name="username"
+              [(ngModel)]="loginData.username"
+              required
+              class="cyber-input"
+              placeholder="Username">
+            <div class="input-glow"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="input-container">
+            <i class="fas fa-lock input-icon"></i>
+            <input 
+              type="password" 
+              id="password" 
+              name="password"
+              [(ngModel)]="loginData.password"
+              required
+              class="cyber-input"
+              placeholder="Password">
+            <div class="input-glow"></div>
+          </div>
+        </div>
+
+        <!-- Removed user type dropdown for user login -->
+
+        <div class="form-options">
+          <label class="checkbox-container">
+            <input type="checkbox" [(ngModel)]="loginData.rememberMe" name="rememberMe">
+            <span class="checkmark"></span>
+            Remember me
+          </label>
+          <a href="#" class="forgot-link">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="cyber-btn" [disabled]="!loginForm.valid || isLoading">
+          <span *ngIf="!isLoading">Sign In</span>
+          <span *ngIf="isLoading" class="loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            Signing In...
+          </span>
+          <div class="btn-glow"></div>
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <p>Don't have an account? <a href="/register" class="signup-link">Sign up here</a></p>
+      </div>
+    </div>
+  </div>
+</div>

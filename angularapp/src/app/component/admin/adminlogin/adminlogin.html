@@ -1,0 +1,16 @@
+<div class="admin-login-container">
+  <div class="login-card">
+    <h2>Admin Login</h2>
+    <form (ngSubmit)="login()" #adminForm="ngForm">
+      <div class="form-row">
+        <label>Username</label>
+        <input type="text" name="username" [(ngModel)]="creds.username" required placeholder="Enter username">
+      </div>
+      <div class="form-row">
+        <label>Password</label>
+        <input type="password" name="password" [(ngModel)]="creds.password" required placeholder="Enter password">
+      </div>
+      <button type="submit" [disabled]="adminForm.invalid">Login</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,191 @@
+<!-- landing-page.html -->
+
+<div class="landing-container">
+  
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <div class="logo-icon">
+          <div class="hologram"></div>
+        </div>
+        <h2>VirtualMeet</h2>
+      </div>
+      <div class="nav-menu">
+        <a href="#home" class="nav-link active">Home</a>
+        <a class="nav-link" (click)="navigateToSignup('user')">Signup</a>
+        <a class="nav-link" (click)="navigateToLogin('user')">Login</a>
+        <a class="nav-link" (click)="navigateToContact()">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="hero-background">
+      <div class="cyber-grid"></div>
+      <div class="neon-particles"></div>
+      <div class="holographic-elements">
+        <div class="hologram-ring ring-1"></div>
+        <div class="hologram-ring ring-2"></div>
+        <div class="hologram-ring ring-3"></div>
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-subtitle">
+        <span class="futuristic-text">FUTURE</span>
+        <span class="tech-text">TECHNOLOGY</span>
+      </div>
+      <div class="hero-description">
+        <p>Experience the next generation of virtual events with cutting-edge technology</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number">100+</div>
+          <div class="stat-label">Events Hosted</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">200+</div>
+          <div class="stat-label">Users</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">99.9%</div>
+          <div class="stat-label">Uptime</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-tab">
+      <div class="tab-icon">
+        <i class="fas fa-comments"></i>
+      </div>
+      <span>Contact Us</span>
+    </div>
+  </section>
+
+  <!-- What We Do Section -->
+  <section class="what-we-do-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">What We Do</h2>
+        <div class="title-line"></div>
+        <p class="section-subtitle">Revolutionary virtual event solutions powered by AI and advanced technology</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Virtual Event Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card" 
+             *ngFor="let feature of virtualFeatures; let i = index"
+             [style.animation-delay]="i * 0.2 + 's'"
+             (mouseenter)="onFeatureHover($event)"
+             (mouseleave)="onFeatureLeave($event)">
+          <div class="card-glow"></div>
+          <div class="feature-content">
+            <div class="feature-icon">
+              <div class="icon-bg"></div>
+              <i [class]="feature.icon"></i>
+            </div>
+            <h3>{{feature.title}}</h3>
+            <p>{{feature.description}}</p>
+            <div class="feature-details">
+              <div class="detail-item" *ngFor="let detail of feature.details">
+                <i class="fas fa-arrow-right"></i>
+                <span>{{detail}}</span>
+              </div>
+            </div>
+            <div class="feature-tech">
+              <span class="tech-tag" *ngFor="let tech of feature.technologies">{{tech}}</span>
+            </div>
+            <div class="feature-cta">
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Ready to Enter the Future?</h2>
+        <p>Join the virtual event revolution with cutting-edge technology</p>
+        <div class="cta-buttons">
+          <button class="btn-primary" (click)="onGetStarted()">
+            <span>Get Started Now</span>
+            <i class="fas fa-rocket"></i>
+          </button>
+         
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Us Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-content">
+        <div class="contact-header">
+          <h2>Get In Touch</h2>
+          <p>Ready to revolutionize your virtual events? Contact us today!</p>
+        </div>
+        
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="contact-details">
+                <h3>Email Us</h3>
+                <p>info@virtualmeet.com</p>
+                <p>support@virtualmeet.com</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-phone"></i>
+              </div>
+              <div class="contact-details">
+                <h3>Call Us</h3>
+                <p>+91 8431751650</p>
+                <p>+91 8550071692</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="contact-details">
+                <h3>Visit Us</h3>
+                <p>123 Tech Street</p>
+                <p>Bangalore</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="contact-details">
+                <h3>Business Hours</h3>
+                <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                <p>Sat: 10:00 AM - 4:00 PM</p>
+              </div>
+            </div>
+          </div>
+          
+        
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

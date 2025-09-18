@@ -1,0 +1,82 @@
+<div class="event-participation-container">
+  <!-- Top Navigation Bar (branding + user actions) -->
+  <nav class="user-navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <div class="logo-icon">
+          <div class="hologram"></div>
+        </div>
+        <h2>VirtualMeet</h2>
+      </div>
+      
+      <!-- primary nav links moved to secondary bar below -->
+      
+      <div class="nav-actions">
+        <div class="user-profile">
+          <div class="profile-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="profile-info">
+            <span class="user-name">John Doe</span>
+            <span class="user-role">User</span>
+          </div>
+        </div>
+        <button class="logout-btn" (click)="logout()">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Secondary Navigation Bar (feature links) -->
+  <nav class="user-subnavbar">
+    <div class="nav-container">
+      <div class="nav-menu">
+        <a class="nav-link" (click)="navigateToUserhome()">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a class="nav-link" (click)="navigateToEventListing()">
+          <i class="fas fa-calendar-alt"></i>
+          <span>Event Listing</span>
+        </a>
+        <a class="nav-link" (click)="navigateToEventParticipation()">
+          <i class="fas fa-users"></i>
+          <span>Event Participation</span>
+        </a>
+        <a class="nav-link" (click)="navigateToSupportTicket()">
+          <i class="fas fa-ticket-alt"></i>
+          <span>Support Ticket</span>
+        </a>
+        <a class="nav-link" (click)="navigateToProfile()">
+          <i class="fas fa-user-circle"></i>
+          <span>My Profile</span>
+        </a>
+        <a class="nav-link" (click)="navigateToPoll()">
+          <i class="fas fa-poll"></i>
+          <span>Poll</span>
+        </a>
+        <a class="nav-link" (click)="navigateToNotes()">
+          <i class="fas fa-sticky-note"></i>
+          <span>Notes</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+    <div class="participation-header">
+      <h1>Event Participation</h1>
+      <p>Manage your event participation and track your engagement</p>
+    </div>
+
+    <div class="participation-content">
+      <div class="participation-card">
+        <h2>My Participations</h2>
+        <p>View and manage all your event participations in one place.</p>
+        <button class="view-participations-btn">View Participations</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,122 @@
+<div class="support-ticket-container">
+  <!-- Top Navigation Bar (branding + user actions) -->
+  <nav class="user-navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <div class="logo-icon">
+          <div class="hologram"></div>
+        </div>
+        <h2>VirtualMeet</h2>
+      </div>
+      
+      <!-- primary nav links moved to secondary bar below -->
+      
+      <div class="nav-actions">
+        <div class="user-profile">
+          <div class="profile-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="profile-info">
+            <span class="user-name">John Doe</span>
+            <span class="user-role">User</span>
+          </div>
+        </div>
+        <button class="logout-btn" (click)="logout()">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Secondary Navigation Bar (feature links) -->
+  <nav class="user-subnavbar">
+    <div class="nav-container">
+      <div class="nav-menu">
+        <a class="nav-link" (click)="navigateToUserhome()">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a class="nav-link" (click)="navigateToEventListing()">
+          <i class="fas fa-calendar-alt"></i>
+          <span>Event Listing</span>
+        </a>
+        <a class="nav-link" (click)="navigateToEventParticipation()">
+          <i class="fas fa-users"></i>
+          <span>Event Participation</span>
+        </a>
+        <a class="nav-link" (click)="navigateToSupportTicket()">
+          <i class="fas fa-ticket-alt"></i>
+          <span>Support Ticket</span>
+        </a>
+        <a class="nav-link" (click)="navigateToProfile()">
+          <i class="fas fa-user-circle"></i>
+          <span>My Profile</span>
+        </a>
+        <a class="nav-link" (click)="navigateToPoll()">
+          <i class="fas fa-poll"></i>
+          <span>Poll</span>
+        </a>
+        <a class="nav-link" (click)="navigateToNotes()">
+          <i class="fas fa-sticky-note"></i>
+          <span>Notes</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+    <div class="support-header">
+      <h1>Support Tickets</h1>
+      <p>Get help and support for your virtual event needs</p>
+    </div>
+
+    <div class="support-content">
+      <div class="support-card">
+        <h2>Create New Ticket</h2>
+        <p>Submit a new support request and our team will help you resolve any issues.</p>
+
+        <form (ngSubmit)="submitTicket()" #ticketForm="ngForm" class="ticket-form">
+          <div class="form-row">
+            <label>Subject</label>
+            <input type="text" name="subject" [(ngModel)]="ticket.subject" required placeholder="Brief issue summary">
+          </div>
+
+          <div class="form-grid">
+            <div class="form-row">
+              <label>Category</label>
+              <select name="category" [(ngModel)]="ticket.category" required>
+                <option value="Technical">Technical</option>
+                <option value="Billing">Billing</option>
+                <option value="Account">Account</option>
+                <option value="Events">Events</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Priority</label>
+              <select name="priority" [(ngModel)]="ticket.priority" required>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Urgent">Urgent</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Description</label>
+            <textarea name="description" [(ngModel)]="ticket.description" rows="5" required placeholder="Describe the issue in detail..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="create-ticket-btn" type="submit" [disabled]="ticketForm.invalid">
+              <i class="fas fa-paper-plane"></i>
+              Submit Ticket
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

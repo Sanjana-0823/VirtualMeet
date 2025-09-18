@@ -1,0 +1,199 @@
+<div class="signup-container">
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <div class="logo-icon">
+          <div class="hologram"></div>
+        </div>
+        <h2>VirtualMeet</h2>
+      </div>
+      <div class="nav-menu">
+        <a class="nav-link" (click)="navigateToHome()">Home</a>
+        <a class="nav-link active" (click)="navigateToSignup('user')">Signup</a>
+        <a class="nav-link" (click)="navigateToLogin()">Login</a>
+        <a class="nav-link" (click)="navigateToContact()">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Background Elements -->
+  <div class="signup-background">
+    <div class="cyber-grid"></div>
+    <div class="neon-particles"></div>
+    <div class="holographic-elements">
+      <div class="hologram-ring ring-1"></div>
+      <div class="hologram-ring ring-2"></div>
+    </div>
+  </div>
+
+  <!-- Signup Content -->
+  <div class="signup-content">
+    <div class="signup-card">
+      <div class="card-glow"></div>
+      
+      <!-- Signup Header -->
+      <div class="signup-header">
+        <div class="logo-section">
+        </div>
+        <h2>Create Account</h2>
+        <p>Join the future of virtual events</p>
+      </div>
+
+      <!-- Signup Form -->
+      <form class="signup-form" (ngSubmit)="onSignup()" #signupForm="ngForm">
+        <!-- Name Field -->
+        <div class="form-group">
+          <div class="input-container">
+            <i class="fas fa-user input-icon"></i>
+            <input 
+              type="text" 
+              class="cyber-input" 
+              placeholder="Full Name"
+              [(ngModel)]="signupData.name"
+              name="name"
+              required
+              #nameField="ngModel"
+            >
+            <div class="input-glow"></div>
+          </div>
+          <div *ngIf="nameField.invalid && nameField.touched" class="error-message">
+            Name is required
+          </div>
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group">
+          <div class="input-container">
+            <i class="fas fa-envelope input-icon"></i>
+            <input 
+              type="email" 
+              class="cyber-input" 
+              placeholder="Email Address"
+              [(ngModel)]="signupData.email"
+              name="email"
+              required
+              email
+              #emailField="ngModel"
+            >
+            <div class="input-glow"></div>
+          </div>
+          <div *ngIf="emailField.invalid && emailField.touched" class="error-message">
+            <span *ngIf="emailField.errors?.['required']">Email is required</span>
+            <span *ngIf="emailField.errors?.['email']">Please enter a valid email</span>
+          </div>
+        </div>
+
+        <!-- Contact Number Field -->
+        <div class="form-group">
+          <div class="input-container">
+            <i class="fas fa-phone input-icon"></i>
+            <input 
+              type="tel" 
+              class="cyber-input" 
+              placeholder="Contact Number"
+              [(ngModel)]="signupData.contactNumber"
+              name="contactNumber"
+              required
+              pattern="[0-9+\-\s()]+"
+              #contactField="ngModel"
+            >
+            <div class="input-glow"></div>
+          </div>
+          <div *ngIf="contactField.invalid && contactField.touched" class="error-message">
+            Contact number is required
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+          <div class="input-container">
+            <i class="fas fa-lock input-icon"></i>
+            <input 
+              [type]="showPassword ? 'text' : 'password'" 
+              class="cyber-input" 
+              placeholder="Password"
+              [(ngModel)]="signupData.password"
+              name="password"
+              required
+              minlength="6"
+              #passwordField="ngModel"
+            >
+            <i 
+              class="fas fa-eye password-toggle" 
+              (click)="togglePassword()"
+              [class.fa-eye-slash]="showPassword"
+            ></i>
+            <div class="input-glow"></div>
+          </div>
+          <div *ngIf="passwordField.invalid && passwordField.touched" class="error-message">
+            <span *ngIf="passwordField.errors?.['required']">Password is required</span>
+            <span *ngIf="passwordField.errors?.['minlength']">Password must be at least 6 characters</span>
+          </div>
+        </div>
+
+        <!-- Confirm Password Field -->
+        <div class="form-group">
+          <div class="input-container">
+            <i class="fas fa-lock input-icon"></i>
+            <input 
+              [type]="showConfirmPassword ? 'text' : 'password'" 
+              class="cyber-input" 
+              placeholder="Confirm Password"
+              [(ngModel)]="signupData.confirmPassword"
+              name="confirmPassword"
+              required
+              #confirmPasswordField="ngModel"
+            >
+            <i 
+              class="fas fa-eye password-toggle" 
+              (click)="toggleConfirmPassword()"
+              [class.fa-eye-slash]="showConfirmPassword"
+            ></i>
+            <div class="input-glow"></div>
+          </div>
+          <div *ngIf="confirmPasswordField.invalid && confirmPasswordField.touched" class="error-message">
+            <span *ngIf="confirmPasswordField.errors?.['required']">Please confirm your password</span>
+            <span *ngIf="signupData.password !== signupData.confirmPassword && confirmPasswordField.touched" class="error-message">
+              Passwords do not match
+            </span>
+          </div>
+        </div>
+
+
+        <!-- Terms and Conditions 
+        <div class="form-options">
+          <div class="checkbox-container">
+            <input type="checkbox" id="terms" [(ngModel)]="signupData.acceptTerms" name="acceptTerms" required #termsField="ngModel">
+            <label for="terms" class="checkmark"></label>
+            <span>I agree to the <a href="#" class="terms-link">Terms & Conditions</a></span>
+          </div>
+        </div>
+        <div *ngIf="termsField.invalid && termsField.touched" class="error-message">
+          You must accept the terms and conditions
+        </div> -->
+
+        <!-- Signup Button -->
+        <button 
+          type="submit" 
+          class="cyber-btn" 
+          [disabled]="signupForm.invalid || isLoading"
+        >
+          <div *ngIf="isLoading" class="loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            Creating Account...
+          </div>
+          <div *ngIf="!isLoading">
+            <div class="btn-glow"></div>
+            Create Account
+          </div>
+        </button>
+      </form>
+
+      <!-- Signup Footer -->
+      <div class="signup-footer">
+        <p>Already have an account? <a (click)="navigateToLogin()" class="login-link">Sign In</a></p>
+      </div>
+    </div>
+  </div>
+</div>

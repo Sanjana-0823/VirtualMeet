@@ -1,0 +1,166 @@
+<div class="userhome-container">
+  <!-- Top Navigation Bar (branding + user actions only) -->
+  <nav class="user-navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <div class="logo-icon">
+          <div class="hologram"></div>
+        </div>
+        <h2>VirtualMeet</h2>
+      </div>
+      
+      <!-- Removed primary nav-menu links; moved to secondary navbar below -->
+      
+      <div class="nav-actions">
+        <div class="user-profile">
+          <div class="profile-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="profile-info">
+            <span class="user-name">John Doe</span>
+            <span class="user-role">User</span>
+          </div>
+        </div>
+        <button class="logout-btn" (click)="logout()">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Secondary Navigation Bar (feature links) -->
+  <nav class="user-subnavbar">
+    <div class="nav-container">
+      <div class="nav-menu">
+        <a class="nav-link" (click)="navigateToUserhome()">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a class="nav-link" (click)="navigateToEventListing()">
+          <i class="fas fa-calendar-alt"></i>
+          <span>Event Listing</span>
+        </a>
+        <a class="nav-link" (click)="navigateToEventParticipation()">
+          <i class="fas fa-users"></i>
+          <span>Event Participation</span>
+        </a>
+        <a class="nav-link" (click)="navigateToSupportTicket()">
+          <i class="fas fa-ticket-alt"></i>
+          <span>Support Ticket</span>
+        </a>
+        <a class="nav-link" (click)="navigateToProfile()">
+          <i class="fas fa-user-circle"></i>
+          <span>My Profile</span>
+        </a>
+        <a class="nav-link" (click)="navigateToPoll()">
+          <i class="fas fa-poll"></i>
+          <span>Poll</span>
+        </a>
+        <a class="nav-link" (click)="navigateToNotes()">
+          <i class="fas fa-sticky-note"></i>
+          <span>Notes</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <h1>Welcome Back!</h1>
+        <p>Ready to explore amazing virtual events?</p>
+        <div class="quick-stats">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number">12</span>
+              <span class="stat-label">Events Joined</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number">5</span>
+              <span class="stat-label">Upcoming Events</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number">8.5</span>
+              <span class="stat-label">Average Rating</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Events Gallery -->
+    <div class="featured-gallery">
+      <h2>Featured Events</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <div class="gallery-image">
+            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Virtual Conference">
+            <div class="image-overlay">
+              <h3>Tech Conference 2024</h3>
+              <p>Join industry leaders for cutting-edge discussions</p>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-image">
+            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Webinar Session">
+            <div class="image-overlay">
+              <h3>Digital Marketing Webinar</h3>
+              <p>Learn the latest strategies and trends</p>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-image">
+            <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Product Launch">
+            <div class="image-overlay">
+              <h3>Product Launch Event</h3>
+              <p>Be the first to see our latest innovation</p>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-image">
+            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Workshop Session">
+            <div class="image-overlay">
+              <h3>Creative Workshop</h3>
+              <p>Hands-on learning and skill development</p>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-image">
+            <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Networking Event">
+            <div class="image-overlay">
+              <h3>Networking Mixer</h3>
+              <p>Connect with professionals worldwide</p>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-image">
+            <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Training Session">
+            <div class="image-overlay">
+              <h3>Professional Training</h3>
+              <p>Advance your career with expert guidance</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
